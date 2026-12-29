@@ -70,7 +70,11 @@ def main() -> None:
 
             mlflow.log_param("model_type", name)
             mlflow.log_metrics(metrics)
-            mlflow.sklearn.log_model(pipeline, artifact_path="model")
+            mlflow.sklearn.log_model(
+                pipeline,
+                name="model",
+                serialization_format="cloudpickle",
+            )
 
             print(f"{name}: " + ", ".join(f"{k}={v:.4f}" for k, v in metrics.items()))
 
