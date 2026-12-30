@@ -12,3 +12,4 @@ pytest
 ruff
 prometheus-client
 prometheus-fastapi-instrumentator
+httpx2
