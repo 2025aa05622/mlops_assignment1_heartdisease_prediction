@@ -11,7 +11,7 @@ env:
   PYTHONPATH: .
 
 jobs:
-  lint-test-train:
+  build-checklint-test-train:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -32,6 +32,9 @@ jobs:
         run: |
           mkdir -p logs
           ruff check src tests 2>&1 | tee logs/ruff.log
+
+      - name: Create splits for tests
+        run: python scripts/make_splits.py
 
       - name: Run unit tests with Pytest
         run: |
